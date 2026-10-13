@@ -1,0 +1,19 @@
+{
+  "name": "Science: Pocket Islands",
+  "short_name": "Science",
+  "description": "Build science islands, run fair-test experiments with Pip, and tinker in the Free Lab!",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b192c",
+  "theme_color": "#0284c7",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
