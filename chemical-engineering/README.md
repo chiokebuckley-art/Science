@@ -2,6 +2,8 @@
 
 ## Laboratory 001 · Mass, Volume & Density
 
+[Open Laboratory 001 in your browser](https://chiokebuckley-art.github.io/Science/chemical-engineering/dist/) · No sign-in required. Progress stays in this browser on this device.
+
 Open `dist/index.html` in a current browser. No build, registration, API key, or external libraries are required. For reliable local storage and testing, run the following in the project directory and open http://localhost:8000.
 
 ```sh

@@ -133,8 +133,8 @@ function toggle(k) {
 }
 const un = i => s.u[group(i)],
   factor = i => units[group(i)][un(i)],
-  value = i => values(s)[i] / factor(i),
-  measure = i => fmt(value(i)) + ' ' + un(i);
+  measurementValue = i => values(s)[i] / factor(i),
+  measure = i => fmt(measurementValue(i)) + ' ' + un(i);
 function highlight(i) {
   if ($('modal').open) $('modal').close();
   focusVar = focusVar === i ? -1 : i;
@@ -155,7 +155,7 @@ function update(i, x, slide = false) {
   if (slide) {
     for (let j = 0; j < 6; j++) {
       let el = $('num' + j);
-      if (el) el.value = +value(j).toPrecision(10);
+      if (el) el.value = +measurementValue(j).toPrecision(10);
       if (i !== j && $('range' + j)) syncRange(j);
     }
     $('mat').innerHTML = swatch(s.mat) + s.mat + icon('down');
@@ -164,14 +164,14 @@ function update(i, x, slide = false) {
 }
 function syncRange(i) {
   let el = $('range' + i);
-  el.value = Math.log2(value(i) / el.dataset.base);
+  el.value = Math.log2(measurementValue(i) / el.dataset.base);
   el.style.setProperty('--fill', 50 + el.value * 12.5 + '%');
 }
 function field(i) {
   let lock = i === 3 ? s.mode !== 2 : i === 5 ? s.mode === 1 : s.mode === 2,
     disabled = lock ? 'disabled' : '',
-    v = value(i);
-  return '<div class="field" style="--c:' + colors[i] + '"><div class="between">' + btn('<span class="dot"></span>' + names[i], 'highlight(' + i + ')', '', 'var') + '<div class="step row"><button ' + disabled + ' aria-label="Decrease ' + names[i] + '" onclick="update(' + i + ',value(' + i + ')*.9)">−</button><input ' + disabled + ' aria-label="' + names[i] + '" inputmode="decimal" id="num' + i + '" value="' + +v.toPrecision(10) + '" onchange="update(' + i + ',Number(this.value))" onkeydown="if(event.key===\'Enter\')this.blur()"><small>' + un(i) + '</small><button ' + disabled + ' aria-label="Increase ' + names[i] + '" onclick="update(' + i + ',value(' + i + ')*1.1)">+</button></div></div>' + (lock ? '<small>' + (i === 3 && s.mode === 1 ? 'Calculated from ρ × V' : 'Locked') + '</small>' : '<input aria-label="Adjust ' + names[i] + '" type="range" min="-4" max="4" step=".01" value="0" data-base="' + v + '" id="range' + i + '" style="--fill:50%" oninput="syncFrom(this,' + i + ')" onchange="render()">') + '</div>';
+    v = measurementValue(i);
+  return '<div class="field" style="--c:' + colors[i] + '"><div class="between">' + btn('<span class="dot"></span>' + names[i], 'highlight(' + i + ')', '', 'var') + '<div class="step row"><button ' + disabled + ' aria-label="Decrease ' + names[i] + '" onclick="update(' + i + ',measurementValue(' + i + ')*.9)">−</button><input ' + disabled + ' aria-label="' + names[i] + '" inputmode="decimal" id="num' + i + '" value="' + +v.toPrecision(10) + '" onchange="update(' + i + ',Number(this.value))" onkeydown="if(event.key===\'Enter\')this.blur()"><small>' + un(i) + '</small><button ' + disabled + ' aria-label="Increase ' + names[i] + '" onclick="update(' + i + ',measurementValue(' + i + ')*1.1)">+</button></div></div>' + (lock ? '<small>' + (i === 3 && s.mode === 1 ? 'Calculated from ρ × V' : 'Locked') + '</small>' : '<input aria-label="Adjust ' + names[i] + '" type="range" min="-4" max="4" step=".01" value="0" data-base="' + v + '" id="range' + i + '" style="--fill:50%" oninput="syncFrom(this,' + i + ')" onchange="render()">') + '</div>';
 }
 function syncFrom(el, i) {
   el.style.setProperty('--fill', 50 + el.value * 12.5 + '%');
