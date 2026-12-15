@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 355">
+<defs>
+<radialGradient id="sky" cx=".54" cy=".8" r=".74"><stop stop-color="#235988"/><stop offset="1" stop-color="#101d32"/></radialGradient>
+<linearGradient id="ground" x2=".2" y2="1"><stop stop-color="#587597"/><stop offset="1" stop-color="#172d4d"/></linearGradient>
+<linearGradient id="glass" x2=".9" y2="1"><stop stop-color="#b7faff"/><stop offset=".28" stop-color="#38ccfa"/><stop offset=".32" stop-color="#197ab2"/><stop offset="1" stop-color="#11274f"/></linearGradient>
+<linearGradient id="gold" x2=".2" y2="1"><stop stop-color="#ffec9a"/><stop offset=".5" stop-color="#ffbb46"/><stop offset="1" stop-color="#cb6823"/></linearGradient>
+<linearGradient id="blue" x2="0" y2="1"><stop stop-color="#43cfff"/><stop offset="1" stop-color="#1165c9"/></linearGradient>
+<g id="wheel"><circle r="42" fill="#0b182b" stroke="#162440" stroke-width="10" stroke-dasharray="8 3"/><circle r="34" stroke="#435a78" stroke-width="3" fill="#172746"/><circle r="24" fill="#85b0d5" stroke="#030d27" stroke-width="4"/><circle r="15" fill="#2f557c" stroke="#c4e8ff" stroke-width="3"/><circle r="6" fill="#28e3f2"/></g>
+<g id="bag"><rect width="42" height="43" rx="8" fill="url(#gold)" stroke="#8a4b21" stroke-width="2"/><path d="M5 10h32M5 34h32" stroke="#a95618" stroke-width="3"/><rect x="14" y="15" width="14" height="14" rx="2" fill="#fff0bb"/><path d="M17 22h8m-4-4v8" stroke="#e8882a" stroke-width="3"/></g>
+<g id="star" stroke="#b2faff" stroke-width="1.7"><path d="M0-6V6M-6 0H6"/></g>
+<pattern id="stars" width="173" height="117" patternUnits="userSpaceOnUse"><path stroke="#bce4ff" stroke-width="2" stroke-linecap="round" d="M42 42h0M95 14h0M141 75h0M159 109h0M68 92h0M12 66h0"/></pattern>
+</defs>
+<path fill="url(#sky)" d="M0 0h610v355H0z"/><path fill="url(#stars)" d="M0 0h610v230H0z"/>
+<use href="#star" x="94" y="102"/><use href="#star" x="315" y="46"/><use href="#star" x="555" y="156"/>
+<g transform="translate(483 80) rotate(-19)"><circle r="54" fill="#427fdb"/><circle cx="-6" cy="-5" r="49" fill="#62b9fe"/><path fill="#82e2be" d="M-54 0q1-38 37-51l-4 17 17 16-15 5-3 19-18-2-3 23zM15-39l10 9 15 3 3 18-17 5-3 26-18 13 1-24L-5 1l9-15 16-6z"/><path d="M-47-18q34-10 58 2M-39 16q29-5 46 2M17 28h15" fill="none" stroke="#e5f8ff" stroke-width="6" opacity=".7" stroke-linecap="round"/></g>
+<path fill="#37547b" d="M0 228l83-45 59 22 116-24 141 41 92-43 31 11 88-45v210H0"/>
+<path fill="url(#ground)" d="M0 201q130 40 270 26t340-7v135H0"/>
+<g fill="#142847" opacity=".7"><ellipse cx="342" cy="298" rx="212" ry="21"/><ellipse cx="554" cy="247" rx="33" ry="7"/><ellipse cx="83" cy="282" rx="34" ry="8"/><ellipse cx="174" cy="336" rx="55" ry="7"/><ellipse cx="549" cy="330" rx="24" ry="4"/></g>
+<g transform="translate(0 -4) rotate(-4 315 214)" stroke-linejoin="round">
+<path d="M191 132V57" stroke="#bbdafa" stroke-width="5"/><circle cx="191" cy="57" r="8" fill="#ffb748"/><path d="M206 59q0-9-8-15m18 15q0-16-13-24" fill="none" stroke="#68edff" stroke-width="3" stroke-linecap="round"/>
+<rect x="268" y="137" width="209" height="100" rx="9" fill="#203958"/>
+<g transform="translate(286 112)"><use href="#bag"/><use href="#bag" x="46"/><use href="#bag" x="92"/><use href="#bag" x="138"/><use href="#bag" y="45"/><use href="#bag" y="45" x="46"/><use href="#bag" y="45" x="92"/><use href="#bag" y="45" x="138"/></g>
+<path d="M142 232v-55l38-68h82l20 20v78h210v44H141z" fill="url(#blue)" stroke="#8eeeff" stroke-width="4"/>
+<path d="M142 175l38-66h82l20 20v46z" fill="#e6f4ff"/>
+<path d="M154 166l30-48h28v48zm67 0v-48h36l15 15v33z" fill="url(#glass)" stroke="#124679" stroke-width="3"/>
+<path d="M130 214h37v13h-37z" fill="#d5ffff"/><path d="M145 192h20m-20 8h20" stroke="#b6e8ff" stroke-width="4"/>
+<path d="M313 114v92m130-92v92" stroke="#f8eab6" stroke-width="5"/>
+<rect x="127" y="233" width="380" height="21" rx="7" fill="#426287" stroke="#b1d3f2" stroke-width="4"/>
+<rect x="181" y="181" width="78" height="32" rx="6" fill="#0f457e"/>
+<text x="220" y="204" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="20" fill="#d9fcff">B–01</text>
+<use href="#wheel" x="203" y="264"/><use href="#wheel" x="351" y="264"/><use href="#wheel" x="453" y="264"/>
+</g></svg>

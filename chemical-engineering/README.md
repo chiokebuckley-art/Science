@@ -17,6 +17,8 @@ node test.cjs
 ```
 
 ### First experiments
+ 
+Choose **Start mission** for a five-step introduction. Pack the moon rover, check each answer, and use **Read aloud** on supported devices. **Continue mission** resumes the saved step for the current learner. **Free lab** opens the full 3D experiment. Switch profiles using the learner name in the header.
 
 - Select **Experiment** for the five guided trials. Each starts with a fresh 1 m³ aluminum sample. A trial saves the prediction and outcome. Add a conclusion before closing.
 - To experiment manually, enter 2 in Length and press Enter. At fixed mass the sample becomes hypothetical. Its new density is 1,350 kg/m³. Reset and turn on Cube lock before repeating to get 337.5 kg/m³.
