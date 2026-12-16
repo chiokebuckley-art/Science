@@ -1,0 +1,111 @@
+#course,#learner,.studying #backCourse,.studying main,.studying nav,.studying #account{display:none}
+.studying #course,.studying #learner{display:block}
+.studying header{padding:14px 5%;flex-wrap:nowrap}
+#learner button{max-width:32vw;overflow:hidden;text-overflow:ellipsis}
+#course{width:min(1140px,92%);margin:32px auto 70px}
+#course button,#backCourse{min-height:44px;white-space:normal;text-align:left;font-size:16px;line-height:1.35;border-radius:10px}
+#course small{font-size:14px}
+.courseHero{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;overflow:hidden;border-radius:24px;color:#f7fbff;background:radial-gradient(ellipse at 80% 43%,#123e65,transparent 54%),linear-gradient(115deg,#101f36,#0b182b);border:1px solid #294567}
+.heroText{padding:40px 0 40px 42px;position:relative;z-index:1}
+.kicker{color:var(--accent);font:700 13px/1.45 ui-monospace,monospace;letter-spacing:1.4px}
+.courseHero .kicker,#model .kicker{color:#6ceaff}
+#course h1{font-size:clamp(32px,3.6vw,50px);line-height:1.08;letter-spacing:-1.5px;margin:12px 0 16px;outline:none}
+#course h2{font-size:23px;letter-spacing:-.6px}
+#course .heroText p{font-size:18px;color:#c6d7ec;max-width:47ch;line-height:1.52;margin:0 0 25px}
+#course .cta{background:#64e6fa;border:none;color:#092038;font-weight:700;padding:14px 22px;font-size:17px;justify-content:center;text-align:center;box-shadow:0 3px #2897b0}
+#course .cta:hover{background:#abf5ff}
+.nextLabel{color:#d6e6fd;margin-left:8px;font-size:15px}
+.molecule{display:grid;align-items:center;height:100%;background-image:radial-gradient(#8ac5e844 1px,transparent 1px);background-size:23px 23px;mask-image:linear-gradient(to right,transparent,black 14%)}
+.molecule svg{width:100%;filter:drop-shadow(0 15px 20px #03102277)}
+.courseColumns{display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:32px;margin-top:32px}
+.courseColumns aside{padding:0}.statsCard,.chapter,.reading,#model,.extraHelp{border-radius:16px;border:1px solid var(--line);background:var(--panel)}
+.statsCard{margin:0 0 16px;padding:20px}
+#course .statsCard h2{font-size:18px;margin-bottom:16px}
+.statsCard .between strong{font-size:24px}
+.statsCard p,.chapter p{color:var(--muted)}
+.statsCard progress{display:block;height:14px;margin:12px 0}
+.statsCard button{width:100%;justify-content:flex-start;margin-top:8px}
+.statsCard svg{color:var(--accent)}
+#course .chapterGroup{font-size:16px;color:var(--muted);margin:26px 0 12px;font-weight:500;letter-spacing:0}
+.chapter{margin:10px 0;overflow:hidden}
+.chapter summary,.extraHelp summary{display:flex;align-items:center;gap:14px;list-style:none;padding:16px 18px;color:var(--fg);font-size:16px}
+.chapter summary::-webkit-details-marker,.extraHelp summary::-webkit-details-marker{display:none}
+.chapter summary:hover,.extraHelp summary:hover{background:var(--tint)}
+.chapter summary::after,.extraHelp summary::after{content:'+';color:var(--muted);font-size:22px;line-height:1}
+.chapter[open]>summary::after,.extraHelp[open]>summary::after{content:'−'}
+.chapter[open]{border-color:#3288a4}
+.unitNo{flex-shrink:0;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;color:var(--accent);background:var(--tint);font:600 16px monospace}
+.chapter summary strong{display:block;font-size:18px}
+.chapter summary>small{margin-left:auto;white-space:nowrap}
+.unitRows{padding:0 14px 14px}
+.unitRows p{margin:0 5px 14px}
+.unitRows button{border:1px solid transparent;background:none;width:100%;justify-content:flex-start;padding:12px}
+.unitRows button:hover,.unitRows .upNext{background:var(--tint);color:var(--accent)}
+.unitRows button span{width:24px;text-align:center;color:var(--muted);flex-shrink:0}
+.unitRows button small{margin-left:auto;white-space:nowrap}
+.passedRow span,.earned{color:#46cda6!important}
+.references p,.extraHelp p{padding:0 18px}
+.references summary,.extraHelp summary{justify-content:space-between}
+.lessonPage{max-width:1000px;margin:auto}.classBar{margin-bottom:24px}
+#course .subtle{background:transparent;color:var(--accent);padding:8px 10px;border-color:transparent}
+#course .subtle:hover{border-color:var(--accent)}
+.lessonTitle .kicker{text-transform:uppercase}
+#course .lessonTitle h1{font-size:clamp(30px,3vw,42px)}
+.flow{display:flex;gap:9px;margin:22px 0}
+.flow span{display:block;flex:1;border-top:4px solid var(--line);color:var(--muted);font-weight:600;padding-top:7px;font-size:15px}
+.flow .here{color:var(--accent);border-color:var(--accent)}.flow .past{border-color:#42b49c}
+.lessonGrid{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:start}
+.lessonGrid.testing{display:block}
+.reading,#model{padding:clamp(20px,3vw,32px);min-width:0;overflow-wrap:anywhere}
+#course .reading h2{font-size:clamp(21px,2.3vw,28px);line-height:1.25;margin-bottom:22px}
+.reading p{line-height:1.65;font-size:19px;margin:14px 0}
+.lessonButtons{display:flex;gap:10px;margin-top:27px}
+.lessonButtons .cta{flex:1}
+.reflect,.correctBox{border-radius:12px;padding:16px;background:var(--tint);margin:18px 0;font-size:17px}
+.reading .reflect p{font-size:16px;margin-bottom:0}
+.correctBox b,.reflect strong{color:var(--accent)}.correctBox p{font-weight:650}
+.quiz{display:grid;gap:10px;margin-bottom:14px}
+#course .quiz button{justify-content:flex-start;font-size:18px;padding:16px}
+.quiz button:hover{background:var(--tint)}
+.quiz .mistake{border-color:#f4b557}
+.extraHelp{margin-top:18px;padding-bottom:6px}
+#model{background:radial-gradient(ellipse at 52% 44%,#183d63,#101f36);color:#f1f7ff;--accent:#6ceaff}
+#model h3{margin:6px 0 14px;font-size:21px}
+.switches{display:flex;flex-wrap:wrap;gap:6px}
+#course .switches button{padding:8px 10px;min-height:44px;font-size:15px;background:#10223b;border-color:#405e81;flex:auto;justify-content:center;color:white}
+#course .switches button[aria-pressed=true]{background:#164765;border-color:#65eaff;color:#95efff}
+.readings{margin-top:18px}.readings p{color:#ceddf1;font-size:16px;margin-bottom:0}
+.modelTitle{text-align:center;font-size:15px;color:#9fd8fb}
+.apparatus{display:grid;place-items:center;gap:10px;min-height:156px;padding:10px 0}
+.apparatus svg{width:100%;max-height:185px}
+.bigFormula{font-size:clamp(21px,2vw,30px);font-weight:600;letter-spacing:1px;text-align:center}
+.pellets{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.pellets i{display:block;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#bbf8ff,#2e98ff 60%,#054c9a)}
+.pellets .gold{border-radius:4px;background:linear-gradient(#ffde89,#ee982c)}
+.pellets .white{background:linear-gradient(#fff,#acc5e4)}
+.boxGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.boxGrid>div{width:57px;height:57px;display:grid;place-items:center;background:#2265a3;border:1px solid #71dcff;border-radius:8px}
+.beaker{width:155px;height:106px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;border:3px solid #aad3fa;border-top:none;border-radius:0 0 14px 14px;background:#1a82bd99;padding:6px;transition:height .3s}
+.beaker.dry{background:none}
+.counts{display:grid;gap:16px}.counts>div{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.phLine{width:90%;height:9px;background:linear-gradient(90deg,#ef6388,#ff9351,#fbde63);border-radius:5px;position:relative}
+.phLine i{position:absolute;top:-8px;background:white;width:4px;height:25px}
+@keyframes vibrate{to{transform:translate(2px,-2px)}}@keyframes drift{to{transform:translate(8px,-9px)}}@keyframes fly{to{transform:translate(-12px,12px)}}
+.particle{animation:vibrate .22s infinite alternate}.particle.p1{animation-name:drift;animation-duration:1s}.particle.p2{animation-name:fly;animation-duration:.54s}
+@media(prefers-reduced-motion:reduce){.particle{animation:none}}
+@media(max-width:900px){.courseColumns{grid-template-columns:1fr}.lessonGrid{grid-template-columns:1fr}.heroText{padding:25px}.classBar{margin-bottom:12px}.heroText .nextLabel{margin:5px 0}.statsCard{margin-bottom:10px}.courseColumns{gap:14px}}
+@media(max-width:650px){
+.studying #course{margin-top:16px}.courseHero{display:flex;flex-direction:column-reverse;align-items:stretch}
+.molecule{height:142px;mask-image:linear-gradient(black 78%,transparent)}.molecule svg{height:142px}
+.heroText{padding:4px 19px 22px}.heroText .row{justify-content:center}.heroText .cta{width:100%}#course .heroText p{font-size:16px;margin-bottom:16px}#course h1{font-size:29px;letter-spacing:-.9px}
+#course .between h2{font-size:19px}#course small{font-size:13px}
+.chapter summary{gap:9px;padding:12px}.chapter summary strong{font-size:16px}.unitNo{width:34px;height:38px}.unitRows button{padding:10px 3px;gap:5px}.unitRows{padding:0 8px 8px}
+.flow span{font-size:14px}.reading p{font-size:17px}.lessonButtons{margin-top:15px}.classBar{gap:0}#course .classBar .subtle{font-size:14px;padding:6px 1px}
+#backCourse{font-size:14px;padding:6px}.guiding header .brand div{display:none}.guiding header .brand svg{width:30px}
+.boxGrid>div{width:52px;height:52px}
+}
+@media(min-width:1001px) and (max-width:1150px){body:not(.studying) header{flex-wrap:wrap}body:not(.studying) nav{order:3;justify-content:center;width:100%}}
+.flash{margin:15px 0}.flash summary{font-size:16px;font-weight:600;min-height:42px;padding:10px 0}.flash p,.reading .flash p{font-size:16px;margin-top:4px}
+#model>button{background:#163452;border-color:#4983aa}
+.studying #guideAccount{display:none}
+@media(max-width:650px){.courseColumns>.coursePath{min-width:0}.courseColumns{grid-template-columns:minmax(0,1fr)}}

@@ -1,5 +1,13 @@
 # Buckley Institute of Science and Engineering
 
+## Chemistry from the ground up
+
+Choose a learner and press **Start lesson 1**. Try pushing the upside-down cup into water, then tilt it. Explain where the bubbles came from before answering the check. **Continue lesson** picks up the course on the same device and browser.
+
+Each unit has six lessons, a model to explore, extra practice and one challenge. Open any unit to revisit a prerequisite. Units 1–6 build from observations to atoms and bonds. Units 7–12 introduce chemical calculations, reactions, energy and equilibrium. Units 13–18 introduce organic structures, mechanisms and evidence for identifying an unknown. The checks track progress through an introductory survey. College proficiency also requires extended problem solving, feedback and supervised labs.
+
+Run `node course-test.cjs` to check lesson fields, answer choices, model rendering, vocabulary and practice generation. The course content lives in `dist/course-data.js` and `dist/chem-terms.js`. The interface, models and exercises use `chemistry.js`, `chemistry.css`, `models.js` and `practice-course.js`.
+
 ## Laboratory 001 · Mass, Volume & Density
 
 [Open Laboratory 001 in your browser](https://chiokebuckley-art.github.io/Science/chemical-engineering/dist/) · No sign-in required. Progress stays in this browser on this device.
@@ -18,7 +26,7 @@ node test.cjs
 
 ### First experiments
  
-Choose **Start mission** for a five-step introduction. Pack the moon rover, check each answer, and use **Read aloud** on supported devices. **Continue mission** resumes the saved step for the current learner. **Free lab** opens the full 3D experiment. Switch profiles using the learner name in the header.
+Choose **Pack the moon rover** from the course map and then **Start mission** for a five-step introduction. Pack the moon rover, check each answer, and use **Read aloud** on supported devices. **Continue mission** resumes the saved step for the current learner. **Free lab** opens the full 3D experiment. Switch profiles using the learner name in the header.
 
 - Select **Experiment** for the five guided trials. Each starts with a fresh 1 m³ aluminum sample. A trial saves the prediction and outcome. Add a conclusion before closing.
 - To experiment manually, enter 2 in Length and press Enter. At fixed mass the sample becomes hypothetical. Its new density is 1,350 kg/m³. Reset and turn on Cube lock before repeating to get 337.5 kg/m³.
