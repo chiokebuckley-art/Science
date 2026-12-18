@@ -291,12 +291,14 @@ function draw(g,id,s,[a,b],result,t,state){
  default:throw Error('Unknown instrument '+s)
  }
 }
-function mount(at,previous){
+function mount(at,previous,explore=false,onTrial=()=>{}){
  const index=Math.floor(at/7)*6+at%7,id=index+1;
  const setup=setups[index],{controls,scene,task,measure}=setup;
  const root=document.getElementById('model');
  const state=previous||{values:controls.map(c=>c.start),tilt:0,y:62,record:''};
  state.drag=null;
+ const starting=controls.map(c=>c.start);
+ const describe=values=>controls.map((c,i)=>c.name+' '+(id===11?2**values[i]:values[i])).join(' · ');
  const hint=id===8?'Drag weights between tray and pan':id===12?'Lift the block and release it':id===1?'Drag down, then sideways':'Drag sideways to adjust';
  root.innerHTML=`<div class="benchTop"><b class="kicker">LESSON LAB</b><button data-reset>Reset</button></div>
  <h3 class="say">${task}</h3><div class="instrument"><canvas width="800" height="456" aria-label="${hint}. Use the controls below for keyboard input."></canvas><div>${hint}</div></div>
@@ -331,13 +333,38 @@ function mount(at,previous){
    d.children[1].disabled=v<=c.min;d.children[3].disabled=v>=c.max
   });
   result=measure(...state.values);
-  find('.result strong').textContent=result[0];find('.result div').textContent=result[1];
+  const baseline=measure(...starting);
+  const changed=starting.some((v,i)=>v!==state.values[i]);
+  if(changed)state.first=state.values.slice();
+  const comparison=changed?state.values:state.first||state.values;
+  state.report=[starting,comparison].map(v=>[describe(v),...measure(...v).slice(0,2)]);
+  const observe=(r,v)=>{
+   if(id===7)return (v[0]-2)+' cm of ribbon';
+   if(id===9)return (v[0]*v[1])+' tiles';
+   if(id===10)return (v[0]*v[1]*2)+' cubes';
+   if(id===11)return (8/2**v[0])+' bags per bin';
+   if(id===12)return v[0]<v[1]?'Floats':v[0]>v[1]?'Sinks':'Stays underwater';
+   if(id===8)return v[0]*10===v[1]?'Level beam':v[0]*10>v[1]?'Right pan drops':'Left pan drops';
+   if(r[0].includes(' = ')&&!['structure','reaction'].includes(scene))return r[0].split(' = ').pop();
+   if(r[0].includes(' ≈ '))return r[0].split(' ≈ ').pop();
+   return /[=÷×]| − |≈/.test(r[0])&&!['structure','bond','polar','formula','reaction'].includes(scene)?describe(v):r[0]
+  };
+  state.observation=observe(result,state.values);
+  find('.result strong').textContent=explore?observe(result,state.values):result[0];
+  find('.result div').textContent=explore?'Start · '+observe(baseline,starting):result[1];
+  if(explore&&id===12)find('.result div').textContent=state.values[0]>=state.values[1]?'Try more volume or less mass. Then lift and release.':'Keep the volume still. Add mass until it sinks.';
+  if(explore&&id===1)find('.result div').textContent=state.values[0]<90?'Push the cup near the bottom.':state.values[1]<26?'Now tilt it to the right.':'Watch the air escape from the rim.';
+  find('.flash').hidden=explore;
+  find('[data-save]').textContent=explore?'Pin observation':'Save reading';
+  onTrial(state);
   find('.saved').textContent=state.record;
   refresh()
  }
  function change(i,value){
   let c=controls[i];
-  state.values[i]=fmt(Math.max(c.min,Math.min(c.max,c.min+Math.round((value-c.min)/c.step)*c.step)));
+  const next=fmt(Math.max(c.min,Math.min(c.max,c.min+Math.round((value-c.min)/c.step)*c.step)));
+  if(state.values[i]===next)return;
+  state.values[i]=next;
   update()
  }
  dials.forEach((d,i)=>{
@@ -345,8 +372,8 @@ function mount(at,previous){
   d.children[2].oninput=ev=>change(i,+ev.target.value);
   d.children[3].onclick=()=>change(i,state.values[i]+controls[i].step)
  });
- find('[data-reset]').onclick=()=>{state.values=controls.map(c=>c.start);state.record='';state.y=62;state.tilt=0;update()};
- find('[data-save]').onclick=()=>{state.record='Previous trial · '+controls.map((c,i)=>c.name+' '+(id===11?2**state.values[i]:state.values[i])).join(' / ')+' → '+result[0]+' · '+result[1];update()};
+ find('[data-reset]').onclick=()=>{state.values=controls.map(c=>c.start);state.record='';if(explore)state.first=null;state.y=62;state.tilt=0;update()};
+ find('[data-save]').onclick=()=>{state.record='Previous trial · '+controls.map((c,i)=>c.name+' '+(id===11?2**state.values[i]:state.values[i])).join(' / ')+' → '+(explore?state.observation:result[0]+' · '+result[1]);update()};
  find('[data-free]').onclick=()=>course.free();
  find('[data-unit]').onclick=()=>course.showModel();
  function coords(ev){let r=canvas.getBoundingClientRect();return [(ev.clientX-r.left)*400/r.width,(ev.clientY-r.top)*228/r.height]}

@@ -18,3 +18,51 @@
 .saved:not(:empty){border-left:3px solid #ffbd55;padding:8px 10px;color:#ffdfad;font-size:14px;margin-top:12px}
 #model .flash{color:#d5edff;background:#11243b}
 @media(max-width:800px){#course .lessonGrid{grid-template-columns:minmax(0,1fr)}#course #model{padding:12px}#course .lessonGrid:not(.testing) .reading{display:contents}#course .lessonGrid:not(.testing) .lessonButtons{order:2;margin:0}#course .lessonGrid:not(.testing) .reading>*{margin:0}#course .lessonGrid:not(.testing){gap:12px}}
+.stage0 .reading h2,.stage2 .reading h2{margin-top:10px}
+.missionTag{font-size:15px;font-weight:600;border-left:3px solid #d69e46;padding:8px 12px;color:var(--text);background:var(--tint);border-radius:0 9px 9px 0}
+.experimentAction{flex-direction:column;align-items:stretch}
+#observed{font-size:15px;line-height:1.5;color:var(--muted)}
+#course .lessonButtons{flex-wrap:wrap}
+#course .lessonButtons button{min-width:0;max-width:100%}
+#course .stage2 .reading{max-width:760px;margin:auto}
+#evidence{display:grid;gap:9px;margin:12px 0 22px}
+#evidence>div{display:grid;gap:6px;background:var(--input);padding:14px;border:1px solid var(--line);border-radius:12px;line-height:1.4}
+#evidence small{color:var(--muted)}
+#evidence strong{color:var(--accent);font-size:19px}
+#evidence span{font-size:15px}
+#applyForm{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+#applyForm label{display:flex;justify-content:space-between;font-weight:600}
+.quantity,.pump{display:flex;align-items:center;gap:12px;margin-top:10px}
+.quantity input{font-size:21px;flex:1;min-width:0;padding:12px}
+.quantity b{max-width:45%;color:var(--accent)}
+#invalid:empty{margin:14px 0}
+#invalid{color:var(--muted)}
+.dive{max-width:490px;margin:auto}
+.dive svg{display:block;width:100%;margin:0 0 14px}
+#craft{transition:transform 1.25s cubic-bezier(.35,.02,.43,1)}
+#kg,#depth{color:var(--accent)}
+.pump input{width:100%;padding:0;accent-color:var(--accent)}
+#course .pump button{min-width:46px;font-size:22px}
+#depth{font-weight:650;padding:14px 0;line-height:1.5}
+#course .dive small{display:block;color:var(--muted);line-height:1.5}
+#applyForm .cta{width:100%}
+#course .stage1 .reading>h3{margin:16px 0 5px}
+#course .flow span{flex:1 1 auto;text-align:center}
+@media(max-width:800px){
+ #course .stage0 .reading p{font-size:16px;line-height:1.4}
+ #course .stage0 .reading h2{margin:0}
+ #course .lessonGrid.stage1 .reading{display:block;padding:15px}
+ #course .stage1 .reading .lessonButtons{margin-top:18px}
+ #course .stage1 .reading p{margin:12px 0}
+ #course .stage1 .reading .reflect{margin:14px 0}
+ #course .stage1 .reading #evidence{margin:8px 0 18px}
+ #course .stage1 .reading .flash{margin:5px 0}
+ #course .stage1 .reading h2{margin:10px 0}
+ #course .flow{gap:6px}
+ #course .flow span{font-size:13px}
+ #course .stage2 .lessonButtons button{font-size:14px;padding:8px;flex:1}
+ #course .stage0 .reading .missionTag{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#craft{transition:none}}
+.testRig{padding:12px 12px 16px;border-radius:14px;background:linear-gradient(160deg,#132f48,#071624);color:#ddf4ff;text-align:center;margin-bottom:18px}
+.testRig svg{display:block;width:min(100%,420px);margin:0 auto 12px}
