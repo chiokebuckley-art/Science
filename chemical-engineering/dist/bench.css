@@ -1,0 +1,20 @@
+#course .lessonPage{max-width:1140px}
+#course .lessonGrid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+#course #model{padding:16px 20px;background:linear-gradient(145deg,#142e49,#0b192d);border-color:#30516d}
+#model .benchTop{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#course #model button{background:#18354f;border:1px solid #39617c;color:#def6ff;font-size:14px;padding:6px 10px;text-align:center}
+#course #model button:hover{border-color:#6ceaff}
+#model h3.say{font-size:18px;line-height:1.36;margin:8px 0 13px}
+.instrument{border:1px solid #30506b;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#143555,#061120);text-align:center;color:#a3cce7;font-size:13px;padding-bottom:9px}
+.instrument canvas{width:100%;height:auto;display:block;touch-action:none;cursor:grab;user-select:none}
+.instrument canvas:active{cursor:grabbing}
+#model .result{padding:12px 0;line-height:1.45;color:#d7e9ff;font-size:15px}
+.result strong{display:block;color:#71efd4;font-size:20px;font-variant-numeric:tabular-nums}
+#model .dial{display:grid;grid-template-columns:44px 1fr 44px;gap:5px 10px;align-items:center;margin-bottom:13px}
+.dial label{grid-column:1/-1;display:flex;justify-content:space-between;color:#eff8ff;font-size:15px}
+.dial b{color:#6ceaff}
+#course #model .dial button{font-size:21px}
+#model .dial input{width:100%;margin:0;padding:0;accent-color:#6ceaff;height:40px;cursor:pointer}
+.saved:not(:empty){border-left:3px solid #ffbd55;padding:8px 10px;color:#ffdfad;font-size:14px;margin-top:12px}
+#model .flash{color:#d5edff;background:#11243b}
+@media(max-width:800px){#course .lessonGrid{grid-template-columns:minmax(0,1fr)}#course #model{padding:12px}#course .lessonGrid:not(.testing) .reading{display:contents}#course .lessonGrid:not(.testing) .lessonButtons{order:2;margin:0}#course .lessonGrid:not(.testing) .reading>*{margin:0}#course .lessonGrid:not(.testing){gap:12px}}

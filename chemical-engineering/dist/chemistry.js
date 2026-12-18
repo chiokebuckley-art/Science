@@ -3,7 +3,7 @@ const course=(()=>{
   const all=chemistryUnits.flatMap(u=>u.lessons);
   const button=(text,fn,cls='')=>'<button class="'+cls+'" onclick="course.'+fn+'">'+text+'</button>';
   const link=(n,label,cls)=>button(label,'open('+n+')',cls);
-  let progress,at,phase=0,wrong=-1,correct=false,order=[],reading,reviewing=false;
+  let trial,progress,at,phase=0,wrong=-1,correct=false,order=[],reading,reviewing=false;
   const done=n=>!!progress.passed[all[n].id];
   const count=u=>chemistryUnits[u].lessons.filter(l=>progress.passed[l.id]).length;
   const meter=(n,max)=>'<progress value="'+n+'" max="'+max+'" aria-label="'+n+' of '+max+' completed"></progress>';
@@ -28,10 +28,15 @@ const course=(()=>{
     $('course').querySelector('h1')?.focus({preventScroll:true});window.scrollTo(0,0)
   }
   function init(){
-    progress=person.chemistry ||= {passed:{},tries:{},review:[],cursor:0,phase:0};
+    trial=null;progress=person.chemistry ||= {passed:{},tries:{},review:[],cursor:0,phase:0};
     $('learner').innerHTML=btn(icon('practice')+esc(db.names[db.current]),'profiles()','','','Family profiles');
     $('backCourse').onclick=()=>map();
-    map()
+    const jump=location.hash.match(/^#lab-(\d+)-(\d+)$/);
+    if(jump && +jump[1]>=1 && +jump[1]<=18 && +jump[2]>=1 && +jump[2]<=6){
+      history.replaceState(null,'',location.pathname+location.search);
+      open((jump[1]-1)*7+Number(jump[2])-1);
+      if(phase!==0){phase=0;display()}
+    }else map()
   }
   function map(expand){
     window.speechSynthesis?.cancel();
@@ -50,13 +55,13 @@ const course=(()=>{
         return link(index,'<span>'+(done(index)?'✓':k===6?'★':k+1)+'</span>'+l.title+(index===n&&next>=0?'<small>Up next</small>':''),done(index)?'passedRow':index===n?'upNext':'')
       }).join('')+btn(icon('practice')+'Extra practice','drills.start('+i+')','','practiceMore')+'</div></details>'
     }
-    shell(hero+'<div class="courseColumns"><section><div class="between"><h2>Course map</h2><small>108 lessons · 18 challenges</small></div>'+path+'</section><aside><div class="statsCard"><h2>Your progress</h2><div class="between"><strong>'+completed+' of '+all.length+'</strong><small>checks passed</small></div>'+meter(completed,all.length)+'<p>'+chemistryUnits.filter((a,i)=>count(i)===7).length+' of 18 units complete</p>'+(completed||progress.review.length?button(progress.review.length?'Review missed questions · '+progress.review.length:'Review completed checks','review()','wide'):'')+'</div><div class="statsCard"><h2>Hands-on labs</h2>'+button(icon('cube')+'Pack the moon rover','rover()')+button(icon('lab')+'3D free lab','free()')+button(icon('book')+'Science dictionary','dictionary()')+'</div><details class="chapter references"><summary>How to use this course</summary><p>Choose the highlighted lesson. Read the idea, work through the example, then answer one question. Repeat any lesson. Each seventh check asks you to apply the unit in another situation. Finish all seven checks to complete the unit.</p><p>Pick your name at the top for separate progress. It stays on this device. The map lets experienced learners jump ahead.</p><p>This introductory sequence builds toward college topics. Use the texts and supervised lab work for more depth.</p>'+references()+'</details></aside></div>');
+    shell(hero+'<div class="courseColumns"><section><div class="between"><h2>Course map</h2><small>108 lessons · 18 challenges</small></div>'+path+'</section><aside><div class="statsCard"><h2>Your progress</h2><div class="between"><strong>'+completed+' of '+all.length+'</strong><small>checks passed</small></div>'+meter(completed,all.length)+'<p>'+chemistryUnits.filter((a,i)=>count(i)===7).length+' of 18 units complete</p>'+(completed||progress.review.length?button(progress.review.length?'Review missed questions · '+progress.review.length:'Review completed checks','review()','wide'):'')+'</div><div class="statsCard"><h2>Hands-on labs</h2>'+button(icon('cube')+'Pack the moon rover','rover()')+button(icon('lab')+'3D free lab','free()')+button(icon('book')+'Science dictionary','dictionary()')+'</div><details class="chapter references"><summary>How to use this course</summary><p>Choose the highlighted lesson. Try the lesson lab, save a reading to compare, work through the example, then answer one question. Repeat any lesson. Each seventh check asks you to apply the unit in another situation. Finish all seven checks to complete the unit.</p><p>Pick your name at the top for separate progress. It stays on this device. The map lets experienced learners jump ahead.</p><p>This introductory sequence builds toward college topics. Use the texts and supervised lab work for more depth.</p>'+references()+'</details></aside></div>');
   }
   function references(){
     return '<p><a target="_blank" rel="noopener" href="https://www.acs.org/middleschoolchemistry/lessonplans.html">ACS · Middle School Chemistry</a></p><p><a target="_blank" rel="noopener" href="https://openstax.org/details/books/chemistry-2e">OpenStax · Chemistry 2e</a></p><p><a target="_blank" rel="noopener" href="https://openstax.org/details/books/organic-chemistry">OpenStax · Organic Chemistry</a></p>'
   }
   function open(index,review=false){
-    reviewing=review;at=index;
+    trial=null;reviewing=review;at=index;
     phase=all[at].challenge||review?2:progress.cursor===at&&!done(at)?progress.phase:0;
     correct=false;wrong=-1;order=[0,1,2];
     for(let i=2;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
@@ -73,7 +78,7 @@ const course=(()=>{
       body='<h2 class="say">'+lesson.puzzle+'</h2><p class="say">'+(phase===0?lesson.teach:lesson.example)+'</p>';
       if(phase===0)body+='<details class="flash"><summary>What does “'+lesson.card.term+'” mean?</summary><p class="say">'+lesson.card.definition+'</p></details>';
       if(phase===1)body+='<div class="reflect say"><strong>Say it in your own words</strong><p>'+('How would you explain “'+lesson.card.term.toLowerCase()+'” using this example?')+'</p></div>';
-      body+='<div class="lessonButtons">'+(phase===1?button('Back','phase(0)','subtle'):'')+button(phase===0?'Show me an example':'Try a question','phase('+(phase+1)+')','cta')+'</div>'
+      body+='<div class="lessonButtons">'+(phase===1?button('Back','phase(0)','subtle'):'')+button(phase===0?'See the example':'Try a question','phase('+(phase+1)+')','cta')+'</div>'
     }else{
       if(last&&!reviewing)body+='<small class="say">Use what you learned in this unit.</small>';
       body+='<h2 class="say">'+lesson.q+'</h2>';
@@ -91,13 +96,9 @@ const course=(()=>{
     }
     if(correct)body+=btn('Extra practice','drills.start('+i+')','','subtle');
     let help='<details class="extraHelp"><summary>Need a starting point?</summary><p>'+u.goal+'</p>'+(at>0?link(at-1,'Earlier · '+all[at-1].title,'subtle'):'')+button('Science dictionary','dictionary()','subtle')+references()+'</details>';
-    shell('<div class="lessonPage">'+top+header+tabs+'<div class="lessonGrid '+(phase===2?'testing':'')+'"><article class="reading">'+body+'</article>'+(phase<2?'<section id="model" aria-label="Interactive unit model"></section>':'')+'</div>'+help+'</div>');
+    shell('<div class="lessonPage">'+top+header+tabs+'<div class="lessonGrid '+(phase===2?'testing':'')+'"><article class="reading">'+body+'</article>'+(phase<2?'<section id="model" aria-label="Interactive lesson lab"></section>':'')+'</div>'+help+'</div>');
     if(phase<2){
-      const related=[[0,1,5],[1,4,5],[0,1,2,3,4,5],[0,1,2,3,4,5],[0,1,2,3,4],[2,3,4],[0,1],[0,1,2,4,5],[4,5],[2,4,5],[4,5],[3,4],[0,1,2,3],[1,5],[2,3,5],[0,1,2,3],[0,1,2,3,4],[2,3,4,5]][i].includes(at%7);
-      if(related)chemModels.mount(u.model,at%7);
-      else {
-        $('model').innerHTML='<b class="kicker">RECALL CARD</b><h3>'+lesson.card.term+'</h3><p>Can you explain this in your own words?</p><details class="flash"><summary>Reveal meaning</summary><p>'+lesson.card.definition+'</p></details>'+button('Explore the unit model','showModel()','wide')
-      }
+      trial=lessonBench.mount(at,trial);
     }
   }
   function answer(j){
