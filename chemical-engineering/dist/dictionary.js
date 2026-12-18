@@ -64,6 +64,7 @@ function defineTerm(t, back = false) {
   if (!$('gloss').open) trail = [];
   if (!back) trail.push(t);
   let [a, b, c, d, e] = words[t];
+  if(!c)return panel(esc(t==='ph'?'pH':t),'<h3>'+esc(a)+'</h3><p>'+esc(b)+'</p><p>Related · '+term(d)+'</p><div class="row">'+btn('Index','dictionary()')+(trail.length>1?btn('Back','trail.pop();defineTerm(trail.at(-1),true)'):'')+'</div>', 'gloss');
   panel(esc(t), '<div class="row">' + btn('Index', 'dictionary()') + (trail.length > 1 ? btn('Back', 'trail.pop();defineTerm(trail.at(-1),true)') : '') + '</div><h3>' + a + '</h3><p>' + b + '</p><div class="box formula">' + c + '</div><p>Start with ' + term(d) + '. ' + words[d][0] + '</p><p>' + (e || 'Check what the symbols mean and which measurements stay fixed before applying this rule.') + '</p><details><summary>Explore further</summary>' + words[d][1] + '<p>Related · ' + Object.keys(words).filter(k => words[k][3] === t || words[k][3] === d && k !== t).slice(0, 5).map(term).join(' · ') + '</p></details>', 'gloss');
 }
 const expression = new RegExp('(?<![a-z])(' + Object.keys(words).filter(x => /^[a-z ]+$/.test(x)).sort((a, b) => b.length - a.length).join('|') + ')(?![a-z])', 'gi');
