@@ -407,6 +407,7 @@ function mount(at,previous,explore=false,onTrial=()=>{}){
  cleanup.observe(document.getElementById('course'),{childList:true,subtree:true});
  update();return state
 }
-return {mount}
+return {mount,setups,draw}
 })();
+
 
