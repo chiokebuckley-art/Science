@@ -66,3 +66,34 @@
 @media(prefers-reduced-motion:reduce){#craft{transition:none}}
 .testRig{padding:12px 12px 16px;border-radius:14px;background:linear-gradient(160deg,#132f48,#071624);color:#ddf4ff;text-align:center;margin-bottom:18px}
 .testRig svg{display:block;width:min(100%,420px);margin:0 auto 12px}
+
+/* Include the gutters and disabled buttons so a near miss cannot start
+   double-tap zoom. Keep scrolling, pinch zoom and the canvas gestures. */
+#course .lessonPage, #controls, .field, .dial, .pump, .step,
+.dial button, .pump button, .step button {
+  touch-action: manipulation;
+}
+.dial, .pump, .step button {
+  -webkit-user-select: none;
+  user-select: none;
+}
+@media (any-pointer: coarse), (max-width: 800px) {
+  #model .dial {
+    grid-template-columns: 56px minmax(0, 1fr) 56px;
+    column-gap: 8px;
+  }
+  #course #model .dial button, #course .pump button {
+    min-width: 56px;
+    min-height: 56px;
+    font-size: 25px;
+  }
+  #model .dial input, .pump input {
+    min-width: 0;
+    height: 48px;
+    font-size: 16px;
+  }
+  .pump {gap: 8px}
+  .field .between {flex-wrap: wrap}
+  .step button {min-width: 48px; min-height: 48px}
+  .step input {font-size: 16px; min-height: 44px}
+}
