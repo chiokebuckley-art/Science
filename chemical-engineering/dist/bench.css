@@ -97,3 +97,8 @@
   .step button {min-width: 48px; min-height: 48px}
   .step input {font-size: 16px; min-height: 44px}
 }
+#course .formulaCard strong{display:block;font-size:clamp(18px,4.8vw,22px);line-height:1.4;margin:5px 0 10px;overflow-wrap:anywhere}
+#course .formulaCard small{display:block;font-size:12px;margin-top:8px}
+#course .formulaCard p{margin:8px 0 12px;line-height:1.5}
+#course .formulaCard :first-child{margin-top:0}
+#course .formulaCard :last-child{margin-bottom:0}

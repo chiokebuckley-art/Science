@@ -100,7 +100,7 @@ const course=(()=>{
     }else if(phase===1){
       body='<b class="kicker">FROM YOUR EXPERIMENT</b><div id="evidence" class="say"></div>'+
        '<h2 class="say">'+lesson.puzzle+'</h2><p class="say">'+lesson.teach+'</p>'+
-       '<div class="reflect say"><strong>How it works</strong><p>'+esc(f.rule)+'</p></div>'+
+       fieldwork.formulaCard(f)+
        '<h3>Worked example</h3><p class="say">'+lesson.example+'</p>'+
        '<details class="flash"><summary>What does “'+lesson.card.term+'” mean?</summary><p>'+lesson.card.definition+'</p></details>'+
        '<details class="flash"><summary>Practice before the mission</summary><p>'+esc(lesson.q)+'</p><details><summary>Show answer</summary><p>'+esc(lesson.choices[0])+' · '+esc(lesson.why)+'</p></details></details>'+
@@ -108,6 +108,7 @@ const course=(()=>{
     }else{
       body+=(last?'<small class="say">Use what you learned in this unit.</small>':'<b class="kicker">REAL-WORLD MISSION</b><h2 class="say">'+esc(f.setting)+'</h2>')+
         (last?'<h2 class="say">'+esc(lesson.q)+'</h2>':'<p class="say">'+esc(f.task)+'</p>');
+      if(!last&&!correct)body+=fieldwork.formulaCard(f,true);
       if(correct){
         let remaining=u.lessons.findIndex((x,k)=>!done(i*7+k));
         let next=last&&remaining>=0?i*7+remaining:at+1;
@@ -117,7 +118,7 @@ const course=(()=>{
       }else{
         if(wrong>=0){
           let msg=attempt!=null?attempt+' '+f.unit+' is too '+(wrong===1?'low':'high')+'.':'Try again.';
-          body+='<div class="reflect say" role="status"><strong>'+esc(msg)+'</strong><p>'+esc(last?lesson.why:f.rule)+'</p></div>'
+          body+='<div class="reflect say" role="status"><strong>'+esc(msg)+'</strong><p>'+esc(last?lesson.why:f.setting==='Thermal chamber'&&attempt===4?'You found the temperature factor correctly. One step remains. What positive number times itself equals 4?':f.rule)+'</p></div>'
         }
         body+=last?'<div class="quiz">'+order.map(j=>button(esc(lesson.choices[j]),'answer('+j+')','say '+(wrong===j?'mistake':''))).join('')+'</div>':fieldwork.inputs(at,order,wrong);
         if(!last)body+='<div class="lessonButtons">'+button('Back to math','phase(1)','subtle')+button('Experiment again','phase(0)','subtle')+'</div>';

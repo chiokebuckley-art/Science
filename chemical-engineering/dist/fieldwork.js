@@ -19,7 +19,7 @@ Density = total mass ÷ outside volume. In fresh water, compare with 1 kg/L, the
 #3
 For a straight-sided vessel, water depth = volume ÷ base area. One mL fills one cm³.|Aquarium design|A hatchery pours 600 cm³ of water into a tray with a 150 cm² base. How deep is the water?|4@cm|600 cm³ ÷ 150 cm² = 4 cm. A wider base spreads the same water into a shallower layer.
 Compare spacing and motion. A gas has enough space between particles to compress easily.|Bike pump|You push a piston into a sealed pump. Which filling can shrink to half its volume most easily?|Air~Liquid water~A solid metal plug|The air particles start far apart. Pushing them closer reduces the space between them.
-For the same ideal gas, the typical speed ratio is the square root of the kelvin temperature ratio.|Thermal chamber|A test gas warms from 100 K to 400 K. By what factor does its root-mean-square speed change?|2@times|400 ÷ 100 = 4. The square root of 4 is 2, so the speed doubles.
+Divide the final temperature by the starting temperature. Then take the square root of that ratio.|Thermal chamber|A test gas warms from 100 K to 400 K. By what factor does its root-mean-square speed change?|2@times|400 ÷ 100 = 4. The square root of 4 is 2, so the speed doubles.
 Total water mass = mass of ice + mass of liquid in this sealed model.|Cold shipment|A sealed pack starts with 250 g of ice. Now 90 g has melted. How much ice remains?|160@g|250 − 90 = 160 g of ice. The 90 g of liquid is still in the pack.
 Water lost = starting water − remaining water. More exposed surface can speed evaporation.|Laundry line|Two towels start with 100 g of water each. The spread towel has 25 g left and the folded towel has 70 g left. How much MORE water did the spread towel lose?|45@g|The spread towel lost 75 g. The folded one lost 30 g. The difference is 45 g.
 Compare surface temperature with the dew point. Below it, water vapor can become liquid.|Camera crew|The air has a dew point of 14 °C. Which lens is most likely to fog in that air?|A lens at 9 °C~A lens at 18 °C~A lens at 24 °C|9 °C is five degrees below the dew point. Water from the air condenses on the cold lens.
@@ -240,6 +240,96 @@ function attach(at,ballast,answer){
   answer(v===f.target?0:v<f.target?1:2,v)
  }
 }
-return {get,inputs,attach}
+// Keep mission calculations beside their inputs. The second line is the substitution, not the result.
+const formulas=new Map(`
+Recycling station|Round lids = blue circles + red circles|2 + 1
+Paper mill|Mass after cutting = starting mass|4 × (12 g ÷ 4)
+Kite workshop|Length = end − start|13 cm − 4 cm
+Parcel counter|Mass = (count × large weight) + small weight|(4 × 20 g) + 5 g
+Greenhouse floor|Area = rows × tiles per row × tile area|5 × 6 × 1 m²
+Cargo hold|Volume = across × deep × high × crate volume|4 × 3 × 5 × 1 m³
+Food bank|Share = total mass ÷ families|24 kg ÷ 6
+Submarine pilot|Ballast mass = (water density × hull volume) − starting mass|(1 kg/L × 12 L) − 8 kg
+Aquarium design|Depth = volume ÷ base area|600 cm³ ÷ 150 cm²
+Thermal chamber|Speed factor = √(T₂ ÷ T₁)|√(400 K ÷ 100 K)
+Cold shipment|Ice left = starting ice − melted ice|250 g − 90 g
+Laundry line|Extra loss = spread towel loss − folded towel loss|(100 − 25) g − (100 − 70) g
+Bottling line|Count each different substance once|1 water + 1 sugar + 1 carbon dioxide
+Juice factory|Total mass = sugar mass + water mass|12 kg + 88 kg
+Crystal shop|Solid left = added mass − dissolved mass|48 g − 35 g
+Island desalination|Water left = starting water − recovered water|80 L − 55 L
+Jewelry workshop|Final protons = starting protons + change|79 + 0
+Helium supplier|Mass number = protons + neutrons|2 + 1
+Air analyzer|Atomic number = number of protons|Use the proton count, even for a charged atom.
+Archaeology lab|Neutrons = mass number − protons|14 − 6
+Battery research|Charge = protons − electrons|3 − 2
+Materials catalog|Mean mass = total mass ÷ number of atoms|(2 × 10 u + 3 × 12 u) ÷ (2 + 3)
+Semiconductor model|Outer electrons = total − inner electrons|5 − 2
+Water analysis|Chlorides needed = positive charge ÷ size of each negative charge|2 ÷ 1
+Gas sensor model|Shared electrons = bond order × 2|3 × 2
+Molecule kit|Lone pairs = (valence electrons − bonding electrons) ÷ 2|(8 − 4) ÷ 2
+Mineral analysis|O atoms = copies × O atoms per copy|3 × 2
+Precision scale|a × 10⁻ⁿ = a ÷ 10ⁿ|3.2 ÷ 1,000
+Cable order|Centimeters = meters × 100|2.75 m × 100 cm/m
+Storage tank|Cubic centimeters = cubic meters × 100³|2 × 100 × 100 × 100
+Quality report|Density = mass ÷ volume|9.00 g ÷ 4.0 mL, then round to two significant figures.
+Carbon capture|Product mass = total mass of reactants consumed|24 g + 64 g
+Fuel cell|O₂ molecules = water molecules ÷ 2|6 ÷ 2
+Fertilizer accounting|Moles of H = moles of NH₃ × H atoms per molecule|4 mol × 3
+Beverage carbonation|Moles = mass ÷ molar mass|132 g ÷ (44 g/mol)
+Spacecraft water supply|Water yield = oxygen amount × coefficient ratio|4 mol × (2 ÷ 1)
+Fuel cell endurance|Water yield = 2 × smaller batch count|Compare 6 ÷ 2 with 5 ÷ 1. Double the smaller result.
+Underwater camera|V₂ = P₁V₁ ÷ P₂|(1 atm × 6 L) ÷ 3 atm
+Environmental chamber|P₂ = P₁ × (T₂ ÷ T₁)|2 atm × (375 K ÷ 250 K)
+Weather balloon|V = nRT ÷ P|(2 × 0.08206 × 300) ÷ 1. Round to tenths.
+Dye mixer|Molarity = moles ÷ liters|0.75 mol ÷ (250 ÷ 1,000) L
+Greenhouse nutrients|Final volume = initial concentration × initial volume ÷ final concentration|(2 M × 200 mL) ÷ 0.5 M
+Heat recovery|Heat lost by hot fluid = −heat gained by cold fluid|0 J − 450 J
+Solar water heater|Heat = mass × specific heat × (final temperature − initial temperature)|50 × 4.18 × (24 − 20)
+Reactor cooling|ΔH ≈ energy absorbed − energy released|900 kJ − 1,100 kJ
+Production line|Rate = (final concentration − initial concentration) ÷ time|(0.80 M − 0.20 M) ÷ 20 s
+Catalyst screening|Barrier = peak − starting energy|90 kJ/mol − 35 kJ/mol
+Process planning|Rate factor = concentration factor²|3 × 3
+Reversible dye|Net gain = forward rate − reverse rate|12 − 12
+Equilibrium monitor|K ≈ [B]² ÷ [A]|(0.50 × 0.50) ÷ 0.25
+Batch restart|Q = [B] ÷ [A]|Compare 0.60 ÷ 0.10 with K = 3.
+Stream monitoring|Hydronium factor = 10 raised to the pH drop|10^(7 − 5)
+Calibration buffer|pH ≈ pKₐ + log₁₀(base ÷ acid)|6.2 + log₁₀(10)
+Diffusion simulator|Assignments = 2 raised to the particle count|2 × 2 × 2
+Material stability|ΔG = ΔH − TΔS|12 − 400 × (40 ÷ 1,000) in kJ/mol
+Product screening|ΔG° = −RT ln K|Compare −ln(100), −ln(1) and −ln(0.01).
+Electroplating|Electrons = copper atoms × electrons per ion|5 × 2
+Battery tester|Cell voltage = cathode potential − anode potential|0.80 V − (−0.76 V)
+Mixing tank|Final mass = starting mass + (inflow − outflow) × time|20 kg + (9 − 6) kg/min × 5 min
+Molecular design|Remaining bond units = 4 − used bond units|4 − 3
+Fuel catalog|Carbon count = segments + 1|5 + 1
+Fuel sample matching|Open alkane hydrogen count = 2 × carbons + 2|Compare 2 × 4 + 2 with the given hydrogen count.
+3D model shop|Angle for two opposite directions = full turn ÷ 2|360° ÷ 2
+Polymer feedstock|π bonds in a link = bond order − 1|2 − 1
+Molecular animation|Staggered rotation = eclipsed spacing ÷ 2|120° ÷ 2
+Structure editor|Formal charge = valence electrons − lone electrons − bond order sum|5 − 0 − 4
+Acid comparison|Acid strength factor = 10 raised to the pKₐ difference|10^(6 − 4)
+Reaction timing|Rate factor = donor factor × substrate factor|2 × 3
+Kinetics lab|Rate factor = new substrate concentration ÷ original concentration|2 ÷ 1. Ignore the donor change for this rate law.
+Aromaticity screening|n = (π electrons − 2) ÷ 4|(10 − 2) ÷ 4
+Molecular geometry check|Final directions = initial directions + new directions|3 + 1
+Protein model|Links in an open chain = amino acids − 1|12 − 1
+Packaging film|Carbon atoms = repeats × carbon atoms per repeat|75 × 2
+Unknown sample|Unsaturation = (2 × carbon count + 2 − hydrogen count) ÷ 2|(2 × 5 + 2 − 8) ÷ 2
+NMR screening|Environments = methyl groups − duplicate groups|Count the two matching methyl groups only once.
+Signal assignment|Lines = equivalent neighbors + 1|3 + 1
+Mass spectrometer|Nominal m/z = total nominal mass ÷ charge magnitude|(3 × 12 + 6 × 1 + 16) ÷ 1
+`.trim().split('\n').map(line=>{const [name,...parts]=line.split('|');return [name,parts]}));
+function formulaCard(f,apply=false){
+ const pair=formulas.get(f.setting);
+ if(!pair)return apply?'':'<div class="reflect say"><strong>How it works</strong><p>'+esc(f.rule)+'</p></div>';
+ const thermal=f.setting==='Thermal chamber';
+ const note=thermal?'T₁ is the starting temperature and T₂ is the final temperature, both in kelvin (K). The √ sign means square root. Divide first, then find the positive number that multiplies by itself to give that result.':f.rule;
+ return '<section class="reflect say formulaCard"><small class="kicker">FORMULA</small><strong>'+esc(pair[0])+'</strong>'+
+  (thermal?'<p>For the same gas, the temperature ratio tells you how much the average <b>squared</b> speed changes. Take the square root to get the speed factor.</p>':'')+
+  (apply?'<small class="kicker">PLUG IN THE NUMBERS</small><strong>'+esc(pair[1])+'</strong>':'')+
+  (thermal||!apply?'<p>'+esc(note)+'</p>':'')+'</section>'
+}
+return {get,inputs,attach,formulaCard}
 })();
 
